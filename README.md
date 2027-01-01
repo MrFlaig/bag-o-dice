@@ -8,6 +8,10 @@ It is called Moppet. It has stitched seams, sewn-on numbers and a bit of fuzz. R
 
 There's only one set in the bag, but even an empty bag is called a bag. I may add some fluffy sounds if I come across good assets.
 
+There are some additional color schemes included:
+
+<img src=".github/settings.webp" alt="Screenshot of the settings dialog" width="100%">
+
 # Licence and credits
 
 Bag o' Dice, copyright (c) 2026 Flaig.
