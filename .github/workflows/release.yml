@@ -1,0 +1,24 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Package the module
+        run: |
+          url="https://github.com/$GITHUB_REPOSITORY/releases"
+          jq --arg version "${GITHUB_REF_NAME#v}" \
+            --arg manifest "$url/latest/download/module.json" \
+            --arg download "$url/download/$GITHUB_REF_NAME/bag-o-dice.zip" \
+            '. + {$version, $manifest, $download}' module.json > stamped.json
+          mv stamped.json module.json
+          zip -r bag-o-dice.zip module.json LICENSE README.md lang scripts models
+      - name: Create a draft release
+        run: gh release create "$GITHUB_REF_NAME" module.json bag-o-dice.zip --draft --title "$GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ github.token }}
