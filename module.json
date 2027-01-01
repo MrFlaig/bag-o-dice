@@ -2,7 +2,7 @@
   "id": "bag-o-dice",
   "title": "Bag o' Dice",
   "description": "",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "authors": [{ "name": "Flaig" }],
   "compatibility": { "minimum": "14", "verified": "14.371" },
   "esmodules": ["scripts/main.js"],
